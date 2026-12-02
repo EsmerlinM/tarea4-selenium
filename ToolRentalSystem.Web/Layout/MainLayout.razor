@@ -1,12 +1,37 @@
-﻿@inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+@inherits LayoutComponentBase
+@inject ToolRentalSystem.Web.Services.AuthService Auth
+@inject NavigationManager Navigation
 
-    <main>
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+@if (autenticado)
+{
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <div class="d-flex justify-content-end px-4 pt-2">
+                <button id="btn-logout" class="btn btn-sm btn-outline-secondary" @onclick="Salir">Cerrar sesión</button>
+            </div>
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
+}
+
+@code {
+    private bool autenticado;
+
+    protected override async Task OnInitializedAsync()
+    {
+        autenticado = await Auth.EstaAutenticadoAsync();
+        if (!autenticado) Navigation.NavigateTo("/login");
+    }
+
+    private async Task Salir()
+    {
+        await Auth.LogoutAsync();
+        Navigation.NavigateTo("/login");
+    }
+}

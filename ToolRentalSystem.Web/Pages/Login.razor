@@ -1,0 +1,36 @@
+@page "/login"
+@layout LoginLayout
+@inject ToolRentalSystem.Web.Services.AuthService Auth
+@inject NavigationManager Navigation
+
+<PageTitle>Iniciar sesión</PageTitle>
+
+<h3>Iniciar sesión</h3>
+
+<form @onsubmit="Entrar" @onsubmit:preventDefault>
+    <div class="mb-3">
+        <label class="form-label" for="usuario">Usuario</label>
+        <input id="usuario" class="form-control" maxlength="20" @bind="usuario" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="clave">Contraseña</label>
+        <input id="clave" type="password" class="form-control" maxlength="30" @bind="clave" />
+    </div>
+    @if (error != null)
+    {
+        <div id="login-error" class="alert alert-danger">@error</div>
+    }
+    <button id="btn-login" type="submit" class="btn btn-primary w-100">Entrar</button>
+</form>
+
+@code {
+    private string usuario = "";
+    private string clave = "";
+    private string? error;
+
+    private async Task Entrar()
+    {
+        if (await Auth.LoginAsync(usuario, clave)) Navigation.NavigateTo("/tools");
+        else error = "Usuario o contraseña incorrectos";
+    }
+}

@@ -1,4 +1,4 @@
-﻿@page "/tools"
+@page "/tools"
 @using ToolRentalSystem.Web.Models
 @inject HttpClient Http
 @inject IJSRuntime JsRuntime
@@ -8,7 +8,7 @@
 
 <h3>Herramientas</h3>
 
-<button class="btn btn-primary mb-3" @onclick="IrACrear">
+<button id="btn-nueva" class="btn btn-primary mb-3" @onclick="IrACrear">
     <i class="bi bi-plus-lg"></i> Nueva Herramienta
 </button>
 

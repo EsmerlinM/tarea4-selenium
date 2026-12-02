@@ -11,4 +11,6 @@ builder.Services.AddScoped(sp => new HttpClient
     BaseAddress = new Uri("https://localhost:7280/")
 });
 
+builder.Services.AddScoped<ToolRentalSystem.Web.Services.AuthService>();
+
 await builder.Build().RunAsync();

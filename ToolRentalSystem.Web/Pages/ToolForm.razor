@@ -1,4 +1,4 @@
-﻿@page "/tools/new"
+@page "/tools/new"
 @page "/tools/edit/{Id:int}"
 @using ToolRentalSystem.Web.Models
 @inject HttpClient Http
@@ -20,17 +20,17 @@ else
 
         <div class="mb-3">
             <label class="form-label">Nombre</label>
-            <InputText class="form-control" @bind-Value="herramienta.Name" />
+            <InputText id="nombre" class="form-control" @bind-Value="herramienta.Name" />
         </div>
 
         <div class="mb-3">
             <label class="form-label">Descripción</label>
-            <InputText class="form-control" @bind-Value="herramienta.Description" />
+            <InputText id="descripcion" class="form-control" @bind-Value="herramienta.Description" />
         </div>
 
         <div class="mb-3">
             <label class="form-label">Precio por día</label>
-            <InputNumber class="form-control" @bind-Value="herramienta.PricePerDay" />
+            <InputNumber id="precio" class="form-control" @bind-Value="herramienta.PricePerDay" />
         </div>
 
         <div class="mb-3 form-check">
@@ -43,7 +43,7 @@ else
             <div class="alert alert-danger">@mensajeError</div>
         }
 
-        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button id="btn-guardar" type="submit" class="btn btn-primary">Guardar</button>
         <button type="button" class="btn btn-secondary" @onclick="Cancelar">Cancelar</button>
     </EditForm>
 }
